@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimório do Mestre - Acesso</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div id="auth-container" class="w-full max-w-md bg-slate-900 p-8 rounded-lg rpg-border">
+        <div class="text-center mb-6">
+            <i class="ph ph-scroll text-6xl text-purple-500"></i>
+            <h1 class="text-3xl font-bold text-purple-400 mt-2">Grimório do Mestre</h1>
+            <p class="text-slate-400 text-sm">Identifique-se para acessar suas campanhas.</p>
+        </div>
+
+        <div class="space-y-4">
+            <input type="email" id="email" placeholder="Email do Mestre" class="input-field">
+            <input type="password" id="password" placeholder="Senha Secreta" class="input-field">
+            
+            <button id="btn-login" class="btn-primary">
+                <i class="ph ph-sign-in mr-2"></i> Entrar (Login)
+            </button>
+            <button id="btn-signup" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">
+                <i class="ph ph-user-plus mr-2"></i> Criar Conta
+            </button>
+        </div>
+        <p id="auth-message" class="mt-4 text-center text-sm text-yellow-500 min-h-[20px]"></p>
+    </div>
+
+    <script src="config.js"></script>
+
+    <script>
+        const emailInput = document.getElementById('email');
+        const passInput = document.getElementById('password');
+        const msgDisplay = document.getElementById('auth-message');
+
+        async function checkAlreadyLoggedIn() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) {
+                window.location.href = 'dashboard.html';
+            }
+        }
+        checkAlreadyLoggedIn();
+
+        document.getElementById('btn-login').addEventListener('click', async () => {
+            msgDisplay.innerText = "Conjurando acesso...";
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: emailInput.value,
+                password: passInput.value
+            });
+
+            if (error) {
+                msgDisplay.innerText = "Erro: " + error.message;
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        document.getElementById('btn-signup').addEventListener('click', async () => {
+            msgDisplay.innerText = "Criando pergaminho de registro...";
+            
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: emailInput.value,
+                password: passInput.value
+            });
+
+            if (error) {
+                msgDisplay.innerText = "Erro no cadastro: " + error.message;
+            } else {
+                if (data.session) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert("Conta criada! Verifique seu e-mail para confirmar o cadastro.");
+                    msgDisplay.innerText = "Verifique seu e-mail para confirmar.";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.rpg-border {
+    border: 2px solid #475569;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.input-field {
+    width: 100%;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    color: #fff;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.input-field:focus {
+    border-color: #a855f7;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.5);
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #7e22ce;
+    color: white;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: #9333ea;
+}
+
+.btn-danger {
+    color: #f87171;
+    transition: color 0.15s ease-in-out;
+}
+
+.btn-danger:hover {
+    color: #fca5a5;
+}
+
+.btn-edit {
+    color: #60a5fa;
+    transition: color 0.15s ease-in-out;
+}
+
+.btn-edit:hover {
+    color: #93c5fd;
+}

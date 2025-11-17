@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolkit do Mestre - Ferramentas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-900 text-slate-200">
+
+    <nav class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center gap-3">
+            <i class="ph ph-toolbox text-3xl text-purple-500"></i>
+            <h1 class="text-xl font-bold text-purple-400">Toolkit do Mestre</h1>
+        </div>
+        <a href="dashboard.html" class="text-slate-400 hover:text-white flex items-center gap-2 transition">
+            <i class="ph ph-arrow-u-up-left"></i> Voltar às Campanhas
+        </a>
+    </nav>
+
+    <main class="flex-grow p-6 max-w-7xl mx-auto w-full">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <div onclick="openTool('nomes')" class="tool-card group">
+                <div class="icon-box group-hover:bg-blue-600 bg-blue-900/50 text-blue-400 group-hover:text-white">
+                    <i class="ph ph-identification-card text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Gerador de Nomes</h3>
+                <p class="text-xs text-slate-400">Nomes fantásticos para seus NPCs.</p>
+            </div>
+
+            <div onclick="openTool('monstro')" class="tool-card group">
+                <div class="icon-box group-hover:bg-red-600 bg-red-900/50 text-red-400 group-hover:text-white">
+                    <i class="ph ph-skull text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Monstro Único</h3>
+                <p class="text-xs text-slate-400">Criaturas com traços bizarros.</p>
+            </div>
+
+            <div onclick="openTool('npc')" class="tool-card group">
+                <div class="icon-box group-hover:bg-emerald-600 bg-emerald-900/50 text-emerald-400 group-hover:text-white">
+                    <i class="ph ph-user-focus text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Gerador de NPC</h3>
+                <p class="text-xs text-slate-400">Personalidade, segredos e peculiaridades.</p>
+            </div>
+
+            <div onclick="openTool('aventura')" class="tool-card group">
+                <div class="icon-box group-hover:bg-yellow-600 bg-yellow-900/50 text-yellow-400 group-hover:text-white">
+                    <i class="ph ph-compass text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Ideia de Aventura</h3>
+                <p class="text-xs text-slate-400">Plot hooks rápidos para sessões.</p>
+            </div>
+
+            <div onclick="openTool('masmorra')" class="tool-card group">
+                <div class="icon-box group-hover:bg-stone-600 bg-stone-800 text-stone-400 group-hover:text-white">
+                    <i class="ph ph-wall text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Masmorra Instantânea</h3>
+                <p class="text-xs text-slate-400">Temas, inimigos e tesouros.</p>
+            </div>
+
+            <div onclick="openTool('local')" class="tool-card group">
+                <div class="icon-box group-hover:bg-purple-600 bg-purple-900/50 text-purple-400 group-hover:text-white">
+                    <i class="ph ph-storefront text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Locais & Tavernas</h3>
+                <p class="text-xs text-slate-400">Ambientes detalhados e donos.</p>
+            </div>
+
+            <div onclick="openTool('missao')" class="tool-card group">
+                <div class="icon-box group-hover:bg-orange-600 bg-orange-900/50 text-orange-400 group-hover:text-white">
+                    <i class="ph ph-scroll text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Quadro de Missões</h3>
+                <p class="text-xs text-slate-400">Tarefas de caça, coleta ou escolta.</p>
+            </div>
+
+            <div onclick="openTool('encontro')" class="tool-card group">
+                <div class="icon-box group-hover:bg-pink-600 bg-pink-900/50 text-pink-400 group-hover:text-white">
+                    <i class="ph ph-users-three text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Encontros Aleatórios</h3>
+                <p class="text-xs text-slate-400">Eventos de estrada e viagem.</p>
+            </div>
+
+            <div onclick="openTool('cidade')" class="tool-card group">
+                <div class="icon-box group-hover:bg-cyan-600 bg-cyan-900/50 text-cyan-400 group-hover:text-white">
+                    <i class="ph ph-buildings text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Gerador de Cidades</h3>
+                <p class="text-xs text-slate-400">Governo, economia e problemas.</p>
+            </div>
+
+            <div onclick="openTool('familia')" class="tool-card md:col-span-2 xl:col-span-1 group border-l-4 border-l-amber-500">
+                <div class="icon-box group-hover:bg-amber-600 bg-amber-900/50 text-amber-400 group-hover:text-white">
+                    <i class="ph ph-tree-structure text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Árvore Genealógica</h3>
+                <p class="text-xs text-slate-400">Gera famílias completas e complexas.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="result-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-slate-900 w-full max-w-2xl rounded-lg border border-slate-700 shadow-2xl flex flex-col max-h-[90vh]">
+            
+            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950 rounded-t-lg">
+                <h3 id="modal-title" class="text-xl font-bold text-purple-400 flex items-center gap-2">
+                    <i class="ph ph-magic-wand"></i> Resultado
+                </h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-red-400 transition">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-grow font-mono text-sm leading-relaxed" id="modal-content">
+                <p class="text-slate-500 text-center">Clique em "Gerar Novamente" para criar...</p>
+            </div>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950 rounded-b-lg flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 text-slate-400 hover:text-white transition">Fechar</button>
+                <button id="btn-generate" class="px-6 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded shadow-lg shadow-purple-900/20 transition flex items-center gap-2">
+                    <i class="ph ph-arrows-clockwise"></i> Gerar Novamente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style type="text/tailwindcss">
+        .tool-card {
+            @apply bg-slate-800 p-6 rounded-lg border border-slate-700 cursor-pointer transition-all duration-200 relative overflow-hidden;
+        }
+        .tool-card:hover {
+            @apply transform -translate-y-1 border-purple-500 shadow-xl shadow-purple-900/20;
+        }
+        .icon-box {
+            @apply w-14 h-14 rounded-lg flex items-center justify-center mb-4 transition-colors duration-200;
+        }
+    </style>
+
+    <script src="generators.js"></script> <script>
+        const modal = document.getElementById('result-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+        const btnGenerate = document.getElementById('btn-generate');
+        
+        let currentTool = null;
+
+        function openTool(toolName) {
+            currentTool = toolName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            const titles = {
+                'nomes': 'Novo Nome',
+                'monstro': 'Monstro Gerado',
+                'npc': 'Ficha de NPC',
+                'aventura': 'Ideia de Aventura',
+                'masmorra': 'Masmorra Aleatória',
+                'local': 'Detalhes do Local',
+                'missao': 'Missão do Quadro',
+                'encontro': 'Encontro na Estrada',
+                'cidade': 'Dados da Cidade',
+                'familia': 'Histórico Familiar'
+            };
+            
+            modalTitle.innerHTML = `<i class="ph ph-magic-wand"></i> ${titles[toolName] || 'Gerador'}`;
+            
+            runGeneration();
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentTool = null;
+        }
+
+        function runGeneration() {
+            if(!currentTool) return;
+            
+            let resultHTML = '';
+            
+            try {
+                switch(currentTool) {
+                    case 'nomes':
+                        resultHTML = `<div class="text-center text-3xl text-white font-bold py-8">${RPG.gerarNome()}</div>`;
+                        break;
+                    case 'monstro':
+                        resultHTML = `<div class="text-lg text-purple-200">${RPG.gerarMonstro()}</div>`;
+                        break;
+                    case 'npc':
+                        resultHTML = formatJSON(RPG.gerarNPC());
+                        break;
+                    case 'aventura':
+                        resultHTML = `<div class="p-4 bg-slate-800 rounded border-l-4 border-yellow-500 italic">"${RPG.gerarAventura()}"</div>`;
+                        break;
+                    case 'masmorra':
+                        resultHTML = formatJSON(RPG.gerarMasmorra());
+                        break;
+                    case 'local':
+                        resultHTML = formatJSON(RPG.gerarLocal());
+                        break;
+                    case 'missao':
+                        resultHTML = `<div class="whitespace-pre-wrap font-sans">${RPG.gerarMissao()}</div>`;
+                        break;
+                    case 'encontro':
+                        const enc = RPG.gerarEncontro();
+                        resultHTML = `<h4 class="text-pink-400 font-bold mb-2 uppercase">${enc.categoria}</h4><p>${enc.descricao}</p>`;
+                        break;
+                    case 'cidade':
+                        resultHTML = formatJSON(RPG.gerarCidade());
+                        break;
+                    case 'familia':
+                        resultHTML = `<div class="whitespace-pre-wrap text-xs md:text-sm text-slate-300">${RPG.gerarFamilia()}</div>`;
+                        break;
+                }
+            } catch (e) {
+                resultHTML = `<div class="text-red-400">Erro ao gerar: ${e.message}</div>`;
+            }
+
+            modalContent.innerHTML = resultHTML;
+        }
+
+        function formatJSON(obj) {
+            let html = '<div class="grid gap-3">';
+            for (const [key, value] of Object.entries(obj)) {
+                const label = key.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1').toUpperCase();
+                html += `
+                    <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                        <span class="block text-xs text-purple-400 font-bold tracking-wider mb-1">${label}</span>
+                        <span class="text-slate-200">${value}</span>
+                    </div>`;
+            }
+            html += '</div>';
+            return html;
+        }
+
+        btnGenerate.addEventListener('click', runGeneration);
+
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) closeModal();
+        });
+
+    </script>
+</body>
+</html>
